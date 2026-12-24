@@ -3,9 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Trophy Room | MoonWalkers FTC #38056</title>
+    <title>Achievements & Milestones | MoonWalkers FTC #38056</title>
     <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <script src="https://tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -18,103 +23,128 @@
         }
     </script>
     <link rel="stylesheet" href="assets/css/style.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com"></script>
 </head>
 <body class="bg-cyberDark text-slate-100 min-h-screen antialiased flex flex-col justify-between pt-[76px]">
 
+    <!-- STICKY HEADER -->
     <header class="bg-cyberDark/90 backdrop-blur-md border-b border-cyan-500/20 fixed top-0 left-0 right-0 z-50 h-[76px] flex items-center">
         <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
             <a href="index.html" class="flex items-center gap-3">
                 <img src="assets/images/brand/logo.png" alt="MoonWalkers Logo" class="h-12 w-auto rounded-lg">
                 <div class="flex flex-col">
-                    <div class="flex items-center gap-2">
-                        <h1 class="font-heading font-extrabold text-lg text-white">MOONWALKERS</h1>
-                    </div>
+                    <h1 class="font-heading font-extrabold text-lg text-white">MOONWALKERS</h1>
                     <span class="w-max flex-shrink-0 bg-cyan-500/10 border border-cyan-400/30 text-cyberCyan text-[10px] font-bold px-2 py-0.5 rounded-full font-code">FTC #38056</span>
                 </div>
             </a>
-            <!-- DYNAMIC DESKTOP NAVIGATION CONTAINER -->
-            <nav id="desktop-nav" class="hidden md:flex items-center gap-6 ml-12 text-xs font-heading font-semibold uppercase tracking-widest">
-                <!-- Populated automatically by assets/js/nav.js -->
-            </nav>
-
-            <!-- MOBILE MENU BUTTON -->
+            <nav id="desktop-nav" class="hidden md:flex items-center gap-6 ml-12 text-xs font-heading font-semibold uppercase tracking-widest"></nav>
             <button id="mobileMenuBtn" class="md:hidden text-2xl text-slate-300 p-2" aria-label="Toggle Navigation">
                 <i data-lucide="menu" class="w-6 h-6"></i>
             </button>
         </div>
-
-        <!-- DYNAMIC MOBILE MENU DROPDOWN CONTAINER -->
         <div id="mobileMenu" class="hidden md:hidden absolute top-[76px] left-0 right-0 bg-cyberDark/95 border-b border-cyan-500/20 p-6 shadow-2xl">
-            <div id="mobile-nav-links" class="flex flex-col gap-4 font-heading text-sm font-semibold">
-                <!-- Populated automatically by assets/js/nav.js -->
-            </div>
+            <div id="mobile-nav-links" class="flex flex-col gap-4 font-heading text-sm font-semibold"></div>
         </div>
     </header>
 
-    <main class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow">
-        <div class="text-center max-w-3xl mx-auto mb-12">
-            <h1 class="font-heading font-black text-4xl sm:text-5xl uppercase tracking-wider text-white">
-                THE <span class="text-cyberCyan">TROPHY ROOM</span>
-            </h1>
-            <p class="text-slate-400 mt-3 text-base">
-                Historical awards earned across our FLL seasons and active FTC milestones.
+    <!-- MAIN CONTENT -->
+    <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow space-y-16 w-full">
+
+        <!-- HERO HEADER -->
+        <section class="text-center max-w-3xl mx-auto space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyberCyan font-code text-xs uppercase tracking-widest">
+                Track Record &amp; Engineering Benchmarks
+            </span>
+            <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-wide">
+                MILESTONES &amp; <span class="text-cyberCyan">ACHIEVEMENTS</span>
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                From our FIRST LEGO League championship foundation to qualifying-ready autonomous and mechanical benchmarks in the 2026–2027 FTC BIOBUZZ season.
             </p>
+        </section>
 
-            <div class="flex justify-center gap-3 mt-8 font-heading text-xs uppercase">
-                <button onclick="filterTrophies('all')" id="btn-all" class="px-5 py-2.5 rounded-lg border border-cyan-400 bg-cyan-500/20 text-white font-bold">All Records</button>
-                <button onclick="filterTrophies('fll')" id="btn-fll" class="px-5 py-2.5 rounded-lg border border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700">FLL Legacy</button>
-                <button onclick="filterTrophies('ftc')" id="btn-ftc" class="px-5 py-2.5 rounded-lg border border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700">FTC Era</button>
+        <!-- SEASON 2026-2027 FTC MILESTONES -->
+        <section class="space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-heading text-xl font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="trophy" class="w-5 h-5 text-cyberCyan"></i> 2026–2027 FTC BIOBUZZ Season
+                </h3>
+                <span class="font-code text-xs text-emerald-400">Rookie Season // #38056</span>
             </div>
-        </div>
 
-        <div id="trophy-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Milestone 1 -->
+                <div class="glass-card p-6 rounded-2xl border border-emerald-500/30 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-code text-[10px] font-bold uppercase">Qualifier Ready</span>
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+                    </div>
+                    <h4 class="font-heading text-lg font-bold text-white">Full Robot Integration &amp; Inspection Readiness</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Completed full mechanical, electrical, and software integration within the 18-inch sizing cube—passing self-inspection checks for single-battery legality, labeled harnesses, and alliance plate mounting.
+                    </p>
+                </div>
+
+                <!-- Milestone 2 -->
+                <div class="glass-card p-6 rounded-2xl border border-cyan-500/30 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 font-code text-[10px] font-bold uppercase">Control Architecture</span>
+                        <i data-lucide="cpu" class="w-5 h-5 text-cyberCyan"></i>
+                    </div>
+                    <h4 class="font-heading text-lg font-bold text-white">Native FTC SDK + Closed-Loop IMU Stability</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Successfully migrated from Road Runner prototypes to a deterministic native FTC SDK Java Finite State Machine with PD IMU heading control, eliminating tile scrub drift and boosting autonomous repeatability.
+                    </p>
+                </div>
+
+                <!-- Milestone 3 -->
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-code text-[10px] font-bold uppercase">Scoring Cycle</span>
+                        <i data-lucide="zap" class="w-5 h-5 text-cyberCyan"></i>
+                    </div>
+                    <h4 class="font-heading text-lg font-bold text-white">4-Pollen Capacity &amp; Weighted Flywheel</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Engineered a jam-free 4-Pollen intake and windmill indexing chute paired with a 96mm steel-weighted Hogback flywheel launcher for consistent scoring into BIOBUZZ Flower goals.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLL LEGACY & OUTREACH -->
+        <section class="space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-heading text-xl font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="award" class="w-5 h-5 text-amber-400"></i> FIRST LEGO League Foundation &amp; Outreach
+                </h3>
+                <span class="font-code text-xs text-slate-400">2024–2026</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-3">
+                    <span class="font-code text-xs text-amber-400 uppercase font-bold">April 2026 // FLL Finale</span>
+                    <h4 class="font-heading text-lg font-bold text-white">FLL Championship Run &amp; Team Graduation</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Concluded our FIRST LEGO League career with a strong championship performance—mastering sensor-based navigation, rapid modular attachment swaps, and structured Innovation Project presentations before founding FTC #38056.
+                    </p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-3">
+                    <span class="font-code text-xs text-cyberCyan uppercase font-bold">Community Impact</span>
+                    <h4 class="font-heading text-lg font-bold text-white">Open Engineering Documentation &amp; Youth Mentorship</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Published our full build logs, CAD lessons, and Java FTC SDK code openly online while mentoring rookie FLL students in local libraries and community STEM workshops.
+                    </p>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer class="bg-slate-950 border-t border-slate-800 text-slate-400 py-8 text-center text-xs">
         <p>&copy; 2026 FTC Team #38056 MoonWalkers.</p>
     </footer>
 
-    <script>
-        const trophyDatabase = [
-            { id: "t1", title: "Champions Award", category: "fll", year: "2025", event: "Regional Stage", impact: "Mastered PID line-following and structural consistency.", icon: "award" },
-            { id: "t2", title: "Robot Design Award", category: "fll", year: "2024", event: "State Championship", impact: "Recognized for custom gearboxes and autonomous modular setups.", icon: "boxes" },
-            { id: "t3", title: "Rookie Inspire Contender", category: "ftc", year: "2026", event: "FTC Qualifier Meet", impact: "Proved our software pipeline and outreach capacity against veteran teams.", icon: "sparkles" }
-        ];
-
-        function displayTrophies(filter) {
-            const grid = document.getElementById("trophy-grid");
-            grid.innerHTML = "";
-            trophyDatabase.forEach(item => {
-                if (filter !== "all" && item.category !== filter) return;
-                grid.innerHTML += `
-                    <div class="glass-card glass-card-hover p-6 rounded-2xl border-slate-800 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <div class="text-cyberCyan"><i data-lucide="${item.icon}" class="w-6 h-6"></i></div>
-                                <span class="text-[10px] font-code font-bold bg-slate-900 text-slate-400 px-2.5 py-1 rounded-full border border-slate-800">${item.year}</span>
-                            </div>
-                            <h3 class="font-heading text-lg font-bold text-white uppercase">${item.title}</h3>
-                            <p class="text-xs text-cyberCyan font-code font-semibold mt-0.5">${item.event}</p>
-                            <p class="text-xs text-slate-400 mt-4 leading-relaxed">${item.impact}</p>
-                        </div>
-                    </div>
-                `;
-            });
-            lucide.createIcons();
-        }
-
-        function filterTrophies(target) {
-            displayTrophies(target);
-            ['all', 'fll', 'ftc'].forEach(type => {
-                document.getElementById(`btn-${type}`).className = "px-5 py-2.5 rounded-lg border border-slate-800 bg-slate-900/60 text-slate-400 hover:border-slate-700";
-            });
-            document.getElementById(`btn-${target}`).className = "px-5 py-2.5 rounded-lg border border-cyan-400 bg-cyan-500/20 text-white font-bold";
-        }
-
-        document.addEventListener("DOMContentLoaded", () => displayTrophies("all"));
-    </script>
-    <!-- NAVIGATION & SCRIPTS -->
     <script src="assets/js/nav.js"></script>
     <script src="assets/js/main.js"></script>
 </body>

@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meet the Crew | MoonWalkers FTC #38056</title>
+    <title>Our Crew | MoonWalkers FTC #38056</title>
     <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -22,174 +27,215 @@
 </head>
 <body class="bg-cyberDark text-slate-100 min-h-screen antialiased flex flex-col justify-between pt-[76px]">
 
+    <!-- STICKY HEADER -->
     <header class="bg-cyberDark/90 backdrop-blur-md border-b border-cyan-500/20 fixed top-0 left-0 right-0 z-50 h-[76px] flex items-center">
         <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
             <a href="index.html" class="flex items-center gap-3">
                 <img src="assets/images/brand/logo.png" alt="MoonWalkers Logo" class="h-12 w-auto rounded-lg">
                 <div class="flex flex-col">
-                    <div class="flex items-center gap-2">
-                        <h1 class="font-heading font-extrabold text-lg text-white">MOONWALKERS</h1>
-                    </div>
+                    <h1 class="font-heading font-extrabold text-lg text-white">MOONWALKERS</h1>
                     <span class="w-max flex-shrink-0 bg-cyan-500/10 border border-cyan-400/30 text-cyberCyan text-[10px] font-bold px-2 py-0.5 rounded-full font-code">FTC #38056</span>
                 </div>
             </a>
-            <!-- DYNAMIC DESKTOP NAVIGATION CONTAINER -->
-            <nav id="desktop-nav" class="hidden md:flex items-center gap-6 ml-12 text-xs font-heading font-semibold uppercase tracking-widest">
-                <!-- Populated automatically by assets/js/nav.js -->
-            </nav>
-
-            <!-- MOBILE MENU BUTTON -->
+            <nav id="desktop-nav" class="hidden md:flex items-center gap-6 ml-12 text-xs font-heading font-semibold uppercase tracking-widest"></nav>
             <button id="mobileMenuBtn" class="md:hidden text-2xl text-slate-300 p-2" aria-label="Toggle Navigation">
                 <i data-lucide="menu" class="w-6 h-6"></i>
             </button>
         </div>
-
-        <!-- DYNAMIC MOBILE MENU DROPDOWN CONTAINER -->
         <div id="mobileMenu" class="hidden md:hidden absolute top-[76px] left-0 right-0 bg-cyberDark/95 border-b border-cyan-500/20 p-6 shadow-2xl">
-            <div id="mobile-nav-links" class="flex flex-col gap-4 font-heading text-sm font-semibold">
-                <!-- Populated automatically by assets/js/nav.js -->
-            </div>
+            <div id="mobile-nav-links" class="flex flex-col gap-4 font-heading text-sm font-semibold"></div>
         </div>
     </header>
 
-    <main class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow space-y-16">
-        <div class="text-center max-w-3xl mx-auto">
-            <h1 class="font-heading font-black text-4xl sm:text-5xl uppercase tracking-wider text-white">
+    <!-- MAIN CONTENT -->
+    <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow space-y-12 w-full">
+
+        <!-- PAGE HEADER -->
+        <section class="text-center max-w-3xl mx-auto space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyberCyan font-code text-xs uppercase tracking-widest">
+                Team #38056 Roster
+            </span>
+            <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-white tracking-wide">
                 MEET THE <span class="text-cyberCyan">CREW</span>
-            </h1>
-            <p class="text-slate-400 mt-3 text-base">
-                Operating like a real-world engineering firm divided into specialized sub-teams.
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                Bridging our FIRST LEGO League background with hands-on mechanical engineering, CAD prototyping, and Java robotics programming.
             </p>
-        </div>
-        <!-- SIDE-BY-SIDE PHOTO & WRITE-UP SECTION -->
-        <section class="glass-card p-6 sm:p-10 rounded-2xl border border-slate-800 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            
-            <!-- TEAM PHOTO WITH NEON CONTAINER -->
-            <div class="relative group">
-                <div class="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl blur opacity-30 group-hover:opacity-60 transition duration-300"></div>
-                <div class="relative rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">
-                    <img src="assets/images/team-photo.jpg" 
-                         alt="MoonWalkers Team Photo" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f172a/00f2fe?text=MoonWalkers+Team+Photo';" 
-                         class="w-full h-[350px] sm:h-[420px] object-cover object-center group-hover:scale-105 transition-transform duration-500">
-                </div>
-            </div>
-
-            <!-- WRITE-UP CONTENT -->
-            <div class="space-y-6">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyberCyan text-xs font-code font-bold">
-                    <i data-lucide="rocket" class="w-4 h-4"></i>
-                    <span>Rookie FTC Season 2026</span>
-                </div>
-
-                <h3 class="font-heading text-2xl sm:text-3xl font-bold text-white leading-tight">
-                    Engineering Excellence Driven by Passion & Innovation
-                </h3>
-
-                <div class="text-slate-300 text-sm leading-relaxed space-y-4 font-body">
-                    <p>
-                        We are <strong>MoonWalkers #38056</strong>, an ambitious FIRST Tech Challenge team. Transitioning from years of competitive FIRST LEGO League (FLL) championships, our team brings deep experience in custom mechanical design, autonomous path planning, and community outreach.
-                    </p>
-                    <p>
-                        What started as a small group of elementary students tinkering with LEGO bricks 5 years ago has evolved into a high-powered FIRST Tech Challenge engineering team. Through hundreds of late-night coding sessions, chassis redesigns, and regional competitions, our bond as lifelong friends has remained our greatest strength.
-                    </p>
-                    <p>
-                        As new members joined our roster, they brought fresh perspectives in 3D CAD modeling, autonomous pathfinding, and community outreach. Today, Team #38056 is dedicated to pushing the boundaries of competitive FTC robotics while mentoring the next generation of STEM enthusiasts.
-                    </p>
-                    <p>
-                        Our mission extends beyond building competitive robots. We strive to cultivate an inclusive environment where students master real-world STEM disciplines—from goBILDA chassis assembly and REV Control Hub Java programming to CAD design and sensor telemetry calibration.
-                    </p>
-                </div>
-
-                <!-- KEY METRICS GRID -->
-                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800/80 font-code">
-                    <div class="space-y-1">
-                        <div class="text-cyberCyan font-heading font-extrabold text-xl sm:text-2xl">100%</div>
-                        <div class="text-slate-400 text-[11px] uppercase">Custom Code</div>
-                    </div>
-                    <div class="space-y-1">
-                        <div class="text-cyberCyan font-heading font-extrabold text-xl sm:text-2xl">4+</div>
-                        <div class="text-slate-400 text-[11px] uppercase">Years STEM</div>
-                    </div>
-                    <div class="space-y-1">
-                        <div class="text-cyberCyan font-heading font-extrabold text-xl sm:text-2xl">#38056</div>
-                        <div class="text-slate-400 text-[11px] uppercase">FTC Registered</div>
-                    </div>
-                </div>
-            </div>
         </section>
-        <!-- Team Members -->
-        <section>
-            <div class="flex items-center gap-3 border-b border-cyan-500/30 pb-3 mb-8">
-                <i data-lucide="users" class="text-cyberCyan w-6 h-6"></i>
-                <h2 class="font-heading text-xl font-bold uppercase text-white">The Team</h2>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-                <div class="glass-card glass-card-hover p-6 rounded-2xl">
-                    <img src="assets/images/members/member1.jpg" alt="Shaurya Dey" class="w-full h-48 object-cover rounded-xl mb-4 bg-slate-900 border border-slate-800">
-                    <h3 class="font-heading text-lg font-bold text-white">Shaurya Dey</h3>
-                    <p class="text-cyberCyan font-code text-xs uppercase mt-0.5">CAD &amp; Autonomous Team</p>
-                    <p class="text-slate-400 font-code text-[11px] mt-2">5 Years in STEM • Joined 2021 • Founding Member</p>
-                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">Shaurya, commonly known as Rick, has been with the team since the very beginning. He leads our custom RoadRunner autonomous pathing algorithms and sensor integration, and mentors rookie FLL teams in local libraries.</p>
+        <!-- TEAM MEMBER GRID -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- ARCHIT -->
+            <article class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-4">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <img src="assets/images/team/archit.jpg" alt="Archit" onerror="this.style.display='none'" class="w-16 h-16 rounded-xl object-cover border border-cyan-500/40 bg-slate-900">
+                        <div>
+                            <h3 class="font-heading text-lg font-bold text-white">Archit</h3>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 font-code text-[11px]">
+                                Software &amp; Web Lead
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        An FLL veteran who transitioned from block-based robotics into Java programming for FTC. Archit led our early Road Runner trajectory experiments, helped architect our shift to stable native FTC SDK autonomous routines, and maintains the team's web platform and engineering log repository.
+                    </p>
                 </div>
-
-                <div class="glass-card glass-card-hover p-6 rounded-2xl">
-                    <img src="assets/images/members/member2.jpg" alt="Pratyush Malhan" class="w-full h-48 object-cover rounded-xl mb-4 bg-slate-900 border border-slate-800">
-                    <h3 class="font-heading text-lg font-bold text-white">Pratyush Malhan</h3>
-                    <p class="text-cyberCyan font-code text-xs uppercase mt-0.5">Head Mechanical &amp; CAD Designer</p>
-                    <p class="text-slate-400 font-code text-[11px] mt-2">5 Years in STEM • Joined 2021 • Founding Member</p>
-                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">Pratyush has been with the team since the very beginning. He designs our custom 3D-printed intake mechanisms and goBILDA chassis geometry, and keeps our robot stable during matches.</p>
+                <div class="pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-code text-[10px] text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">FTC SDK Java</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Web Dev</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">FLL Alumni</span>
                 </div>
+            </article>
 
-                <div class="glass-card glass-card-hover p-6 rounded-2xl">
-                    <img src="assets/images/members/member3.jpg" alt="Mani C." class="w-full h-48 object-cover rounded-xl mb-4 bg-slate-900 border border-slate-800">
-                    <h3 class="font-heading text-lg font-bold text-white">Mani C.</h3>
-                    <p class="text-cyberCyan font-code text-xs uppercase mt-0.5">Programming &amp; Outreach Team</p>
-                    <p class="text-slate-400 font-code text-[11px] mt-2">2 Years in FIRST • Joined 2025</p>
-                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">Mani has played an important role in the previous year. His knowledge in programming helped to build the innovation project.</p>
+            <!-- PRATYUSH -->
+            <article class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-4">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <img src="assets/images/team/pratyush.jpg" alt="Pratyush" onerror="this.style.display='none'" class="w-16 h-16 rounded-xl object-cover border border-cyan-500/40 bg-slate-900">
+                        <div>
+                            <h3 class="font-heading text-lg font-bold text-white">Pratyush</h3>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 font-code text-[11px]">
+                                Mechanical &amp; Intake Lead
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Building on his FLL mechanical design background, Pratyush leads hardware assembly, part sourcing, and subsystem integration. He spearheaded the geometry iterations on our 4-Pollen intake and windmill feeder, eliminating ball-clumping issues and labeling our motor harnesses for pit serviceability.
+                    </p>
                 </div>
-
-                <div class="glass-card glass-card-hover p-6 rounded-2xl">
-                    <img src="assets/images/members/member4.jpg" alt="Archit" class="w-full h-48 object-cover rounded-xl mb-4 bg-slate-900 border border-slate-800">
-                    <h3 class="font-heading text-lg font-bold text-white">Archit</h3>
-                    <p class="text-cyberCyan font-code text-xs uppercase mt-0.5">Programmer &amp; Outreach Team</p>
-                    <p class="text-slate-400 font-code text-[11px] mt-2">2 Years in STEM • Joined 2025</p>
-                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">Archit joined the team in 2025. He works on FTC Java control systems, autonomous pathing and sensor integration, and mentors rookie FLL teams.</p>
+                <div class="pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-code text-[10px] text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Intake Systems</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">goBILDA Build</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">FLL Alumni</span>
                 </div>
+            </article>
 
-                <div class="glass-card glass-card-hover p-6 rounded-2xl">
-                    <img src="assets/images/members/member5.jpg" alt="Trent" class="w-full h-48 object-cover rounded-xl mb-4 bg-slate-900 border border-slate-800">
-                    <h3 class="font-heading text-lg font-bold text-white">Trent</h3>
-                    <p class="text-cyberCyan font-code text-xs uppercase mt-0.5">CAD &amp; Outreach Team</p>
-                    <p class="text-slate-400 font-code text-[11px] mt-2">3 Years in STEM • Joined 2026 • New Member</p>
-                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">This is Trent's first year with the team. He specializes in robotics design, logo design and building the robot.</p>
+            <!-- RICK -->
+            <article class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-4">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <img src="assets/images/team/rick.jpg" alt="Rick" onerror="this.style.display='none'" class="w-16 h-16 rounded-xl object-cover border border-cyan-500/40 bg-slate-900">
+                        <div>
+                            <h3 class="font-heading text-lg font-bold text-white">Rick</h3>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 font-code text-[11px]">
+                                Electronics &amp; Launcher Specialist
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Passionate about electronics and precision actuation, Rick manages Control Hub wiring, encoder cable routing, and launcher tuning. From diagnosing loose motor power connections to refining flywheel spacing and field starting alignments, he focuses on keeping every match cycle reliable.
+                    </p>
                 </div>
-
-                <div class="glass-card glass-card-hover p-6 rounded-2xl">
-                    <img src="assets/images/members/member6.jpg" alt="Karun" class="w-full h-48 object-cover rounded-xl mb-4 bg-slate-900 border border-slate-800">
-                    <h3 class="font-heading text-lg font-bold text-white">Karun</h3>
-                    <p class="text-cyberCyan font-code text-xs uppercase mt-0.5">CAD &amp; Autonomous Team</p>
-                    <p class="text-slate-400 font-code text-[11px] mt-2">5 Years in STEM • Joined 2026 • New Member</p>
-                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">Karun has been with the team since the very beginning. He works on FTC Java control systems, autonomous pathing and sensor integration, and mentors rookie FLL teams.</p>
+                <div class="pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-code text-[10px] text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">REV Electronics</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Flywheel Tuning</span>
+                                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Flywheel Tuning</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">FLL Alumni</span>
                 </div>
+            </article>
 
-                <div class="glass-card glass-card-hover p-6 rounded-2xl">
-                    <img src="assets/images/members/member7.jpg" alt="Jake" class="w-full h-48 object-cover rounded-xl mb-4 bg-slate-900 border border-slate-800">
-                    <h3 class="font-heading text-lg font-bold text-white">Jake</h3>
-                    <p class="text-cyberCyan font-code text-xs uppercase mt-0.5">Programming &amp; Outreach Team</p>
-                    <p class="text-slate-400 font-code text-[11px] mt-2">3 Years in STEM • Joined 2026 • New Member</p>
-                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">Jake has been with the team since the very beginning. He works on FTC Java control systems, autonomous pathing and sensor integration, and mentors rookie FLL teams.</p>
+            <!-- TRENT -->
+            <article class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-4">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <img src="assets/images/team/trent.jpg" alt="Trent" onerror="this.style.display='none'" class="w-16 h-16 rounded-xl object-cover border border-cyan-500/40 bg-slate-900">
+                        <div>
+                            <h3 class="font-heading text-lg font-bold text-white">Trent</h3>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 font-code text-[11px]">
+                                CAD &amp; Rapid Prototyping
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Trent focuses on 3D modeling in Tinkercad, custom structural brackets, and rapid field repairs. Whether re-tensioning the launcher chute, seating quadrature encoder cables, or measuring field distances for autonomous parking, he turns quick prototypes into competition-ready hardware.
+                    </p>
                 </div>
+                <div class="pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-code text-[10px] text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Tinkercad 3D</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Prototyping</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Field Strategy</span>
+                </div>
+            </article>
 
-            </div>
+            <!-- KARUN -->
+            <article class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-4">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <img src="assets/images/team/karun.jpg" alt="Karun" onerror="this.style.display='none'" class="w-16 h-16 rounded-xl object-cover border border-cyan-500/40 bg-slate-900">
+                        <div>
+                            <h3 class="font-heading text-lg font-bold text-white">Karun</h3>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 font-code text-[11px]">
+                                Engineering Historian &amp; Strategy
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Karun leads our session documentation, BIOBUZZ game rule verification, and match strategy notes. By recording our mechanical root-cause analyses, battery compliance checks, and testing breakthroughs, he ensures our team's iterative progress is clearly documented for judges.
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-code text-[10px] text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Engineering Logs</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Game Rules</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Testing</span>
+                </div>
+            </article>
+
+            <!-- JAKE -->
+            <article class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-4">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <img src="assets/images/team/jake.jpg" alt="Jake" onerror="this.style.display='none'" class="w-16 h-16 rounded-xl object-cover border border-cyan-500/40 bg-slate-900">
+                        <div>
+                            <h3 class="font-heading text-lg font-bold text-white">Jake</h3>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 font-code text-[11px]">
+                                Mechanical Fabrication &amp; Testing
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Jake specializes in hands-on mechanical assembly, chassis validation, and part finishing. From sanding launcher guide components for smooth Pollen ball release to running drivetrain load tests and reinforcement, he helps ensure our hardware holds up under match stress.
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-code text-[10px] text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Fabrication</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Drivetrain QA</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Assembly</span>
+                </div>
+            </article>
+
+            <!-- MANI -->
+            <article class="glass-card p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-4">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <img src="assets/images/team/mani.jpg" alt="Mani" onerror="this.style.display='none'" class="w-16 h-16 rounded-xl object-cover border border-cyan-500/40 bg-slate-900">
+                        <div>
+                            <h3 class="font-heading text-lg font-bold text-white">Mani</h3>
+                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 font-code text-[11px]">
+                                Controls, Math &amp; Software Mentor
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Mani focuses on control theory, vector mathematics, and Java software architecture. He guided the team through trigonometric trajectory modeling in Desmos, gamepad TeleOp mapping, and implementing closed-loop PD IMU feedback on the native FTC SDK.
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-slate-800/80 flex flex-wrap gap-1.5 font-code text-[10px] text-slate-400">
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">PD Control Loops</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Vector Math</span>
+                    <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800">Java Architecture</span>
+                </div>
+            </article>
+
         </section>
+
     </main>
 
     <footer class="bg-slate-950 border-t border-slate-800 text-slate-400 py-8 text-center text-xs">
         <p>&copy; 2026 FTC Team #38056 MoonWalkers.</p>
     </footer>
-    <!-- NAVIGATION & SCRIPTS -->
+
     <script src="assets/js/nav.js"></script>
     <script src="assets/js/main.js"></script>
 </body>

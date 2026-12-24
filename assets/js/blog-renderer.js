@@ -1,211 +1,318 @@
 /* ==========================================================================
-  MoonWalkers FTC #38056 - Enhanced Markdown Blog Renderer Manager
-  ========================================================================== */
+   MoonWalkers FTC #38056 - Connected Stories & Journals Renderer
+   ========================================================================== */
 
-let allPostsCache = [];
-let currentArchiveFilter = false;
-let currentTagFilter = "ALL";
+let storiesData = [];
+let journalsData = [];
+let decisionsData = [];
+let currentTag = "ALL";
 
 document.addEventListener("DOMContentLoaded", () => {
-    if (typeof marked !== 'undefined') {
-        marked.setOptions({
-            gfm: true,
-            breaks: true
-        });
+    if (typeof marked !== "undefined") {
+        marked.setOptions({ gfm: true, breaks: true });
     }
-    initBlog();
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLogModal();
+    });
+    initConnectedBlog();
 });
 
-async function initBlog() {
-    const container = document.getElementById("blog-container");
-    if (!container) return;
+function resolveMdPath(filename, defaultFolder = "") {
+    if (filename.startsWith("assets/")) return filename;
+    if (filename.includes("/")) return `assets/blogs/${filename}`;
+    return defaultFolder ? `assets/blogs/${defaultFolder}/${filename}` : `assets/blogs/${filename}`;
+}
 
+async function initConnectedBlog() {
     try {
-        const manifestRes = await fetch("assets/blogs/blog-list.json");
-        if (!manifestRes.ok) throw new Error("Could not locate assets/blogs/blog-list.json");
+        const [storiesRes, journalsRes, decisionsRes] = await Promise.all([
+            fetch("assets/blogs/blog-list.json?v=" + Date.now()),
+            fetch("assets/blogs/journal-list.json?v=" + Date.now()),
+            fetch("assets/blogs/decisions.json?v=" + Date.now())
+        ]);
 
-        const posts = await manifestRes.json();
-        // Sort newest first
-        allPostsCache = posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+        const rawStories = storiesRes.ok ? await storiesRes.json() : [];
+        const rawJournals = journalsRes.ok ? await journalsRes.json() : [];
+        decisionsData = decisionsRes.ok ? await decisionsRes.json() : [];
 
-        renderBlogPosts(false, "ALL");
-    } catch (error) {
-        container.innerHTML = `
-            <div class="p-6 border border-red-500/30 rounded-2xl bg-red-500/10 text-red-400 font-code text-xs">
-                <strong class="block text-white mb-1">Manifest Fetch Error</strong>
-                Ensure <code>assets/blogs/blog-list.json</code> is valid JSON and served via a local web server.
-            </div>`;
+        // Fetch Markdown contents in parallel
+        storiesData = await Promise.all(
+            rawStories
+                .filter(s => !s.archived)
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .map(async (story) => {
+                    const md = await fetchMarkdown(resolveMdPath(story.filename, "stories"));
+                    return { ...story, ...md };
+                })
+        );
+
+        journalsData = await Promise.all(
+            rawJournals
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .map(async (entry) => {
+                    const title = entry.title || formatTitleFromFilename(entry.filename);
+                    const md = await fetchMarkdown(resolveMdPath(entry.filename));
+                    return { ...entry, title, ...md };
+                })
+        );
+
+        renderSidebarControls();
+        renderAllViews("ALL");
+        handleUrlDeepLinks();
+
+        if (typeof lucide !== "undefined") lucide.createIcons();
+    } catch (err) {
+        console.error("Blog initialization error:", err);
     }
 }
 
-function loadBlogPosts(showArchived = false) {
-    renderBlogPosts(showArchived, "ALL");
+async function fetchMarkdown(path) {
+    try {
+        const res = await fetch(`${path}?v=${Date.now()}`);
+        if (!res.ok) return { html: `<p class="text-amber-400 font-code text-xs">File not found: ${path}</p>`, excerpt: "Entry pending." };
+        const raw = await res.text();
+        const html = typeof marked !== "undefined" ? marked.parse(raw) : `<p>${raw}</p>`;
+        const excerpt = raw.replace(/[#*`>\-\[\]()!]/g, "").replace(/\s+/g, " ").trim().slice(0, 125) + "...";
+        return { html, excerpt };
+    } catch {
+        return { html: `<p class="text-red-400 font-code text-xs">Error loading ${path}</p>`, excerpt: "Error loading content." };
+    }
+}
+
+function formatTitleFromFilename(filename) {
+    return filename
+        .replace(/^journal\//, "")
+        .replace(/^\d{4}-\d{2}-\d{2}-/, "")
+        .replace(/\.md$/, "")
+        .replace(/[-,]+/g, " ")
+        .replace(/\b\w/g, c => c.toUpperCase());
 }
 
 function filterByTag(tag) {
-    renderBlogPosts(currentArchiveFilter, tag);
+    currentTag = tag;
+    renderSidebarControls();
+    renderAllViews(tag);
+    if (typeof lucide !== "undefined") lucide.createIcons();
 }
 
-async function renderBlogPosts(showArchived = false, selectedTag = "ALL") {
-    currentArchiveFilter = showArchived;
-    currentTagFilter = selectedTag;
+function renderAllViews(tag) {
+    const filteredStories = tag === "ALL"
+        ? storiesData
+        : storiesData.filter(s => (s.tags || []).includes(tag));
 
-    const container = document.getElementById("blog-container");
+    const filteredJournals = tag === "ALL"
+        ? journalsData
+        : journalsData.filter(j => {
+            const linkedStoryObjs = storiesData.filter(s => (j.stories || []).includes(s.filename));
+            return linkedStoryObjs.some(s => (s.tags || []).includes(tag));
+        });
+
+    renderStoryMatrix(filteredStories);
+    renderJournalAccordion(filteredJournals);
+}
+
+function renderStoryMatrix(stories) {
+    const container = document.getElementById("blog-matrix-container");
+    const badge = document.getElementById("blog-count-badge");
+    if (badge) badge.textContent = `${stories.length} Stories`;
     if (!container) return;
 
-    updateArchiveButtonsUI(showArchived);
+    container.innerHTML = stories.map((story) => {
+        const globalIdx = storiesData.findIndex(s => s.filename === story.filename);
+        const tagsHtml = (story.tags || []).slice(0, 2)
+            .map(t => `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-code">${t}</span>`)
+            .join("");
 
-    // Filter by archive status
-    const archiveFiltered = allPostsCache.filter(p => Boolean(p.archived) === showArchived);
-
-    // Update dynamic tag pills & quick-jump sidebar
-    updateSidebarControls(archiveFiltered, selectedTag);
-
-    // Filter by subsystem tag
-    const targetPosts = selectedTag === "ALL"
-        ? archiveFiltered
-        : archiveFiltered.filter(p => (p.tags || []).includes(selectedTag));
-
-    if (targetPosts.length === 0) {
-        container.innerHTML = `
-            <div class="p-8 text-center text-slate-400 font-code text-xs border border-slate-800 rounded-2xl bg-slate-900/40">
-                No matching ${showArchived ? 'archived' : 'active'} log entries found.
-            </div>`;
-        return;
-    }
-
-    // Fetch all Markdown files in parallel
-    const renderedPosts = await Promise.all(
-        targetPosts.map(async (post, idx) => {
-            let markdownHtml = "";
-            let wordCount = 0;
-
-            try {
-                const mdRes = await fetch(`assets/blogs/${post.filename}`);
-                if (mdRes.ok) {
-                    const rawMarkdown = await mdRes.text();
-                    wordCount = rawMarkdown.trim().split(/\s+/).length;
-                    markdownHtml = typeof marked !== 'undefined'
-                        ? marked.parse(rawMarkdown)
-                        : `<p>${rawMarkdown}</p>`;
-                } else {
-                    markdownHtml = `<p class="text-amber-400 font-code text-xs">Warning: <code>assets/blogs/${post.filename}</code> not found.</p>`;
-                }
-            } catch (err) {
-                markdownHtml = `<p class="text-red-400 font-code text-xs">Error parsing markdown content.</p>`;
-            }
-
-            const readTime = Math.max(1, Math.ceil(wordCount / 200));
-            const postId = `log-entry-${idx}`;
-            const tagsHtml = (post.tags || [])
-                .map(t => `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[10px] font-code">${t}</span>`)
-                .join("");
-
-            const authorHtml = post.author
-                ? `<span class="text-slate-400 flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5 text-cyberCyan"></i> ${post.author}</span>`
-                : "";
-
-            // Expand the newest post by default, collapse older ones for clean scanning
-            const isExpanded = idx === 0;
-
-            return `
-                <article id="${postId}" class="glass-card p-6 sm:p-8 rounded-2xl border border-slate-800 hover:border-cyan-500/30 transition-colors space-y-4 scroll-mt-24">
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-code pb-3 border-b border-slate-800/80">
-                        <div class="flex flex-wrap items-center gap-4">
-                            <span class="text-cyberCyan font-semibold flex items-center gap-1.5">
-                                <i data-lucide="calendar" class="w-4 h-4"></i> ${post.date}
-                            </span>
-                            ${authorHtml}
-                            <span class="text-slate-500">${readTime} min read</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            ${tagsHtml}
-                            ${post.archived
-                                ? '<span class="bg-amber-500/10 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded text-[10px] uppercase font-bold">Archived</span>'
-                                : '<span class="bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 px-2 py-0.5 rounded text-[10px] uppercase font-bold">Active</span>'}
-                        </div>
+        return `
+            <article onclick="openStoryModal(${globalIdx})"
+                class="cursor-pointer group glass-card p-5 rounded-2xl border border-slate-800 hover:border-cyberCyan/60 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between h-full">
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between text-[11px] font-code text-cyberCyan">
+                        <span>${story.date}</span>
+                        <span class="text-slate-400">${(story.journal_refs || []).length} logs</span>
                     </div>
+                    <h3 class="font-heading text-base font-bold text-white group-hover:text-cyberCyan transition-colors line-clamp-2 leading-snug">
+                        ${story.title}
+                    </h3>
+                    <p class="text-slate-400 text-xs leading-relaxed line-clamp-3">${story.excerpt}</p>
+                </div>
+                <div class="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap gap-1">${tagsHtml}</div>
+                    <span class="text-[11px] font-code text-cyberCyan font-semibold flex items-center gap-1 whitespace-nowrap">
+                        Story <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
 
-                    <h2 class="font-heading text-xl sm:text-2xl font-bold text-white tracking-wide">${post.title}</h2>
+function renderJournalAccordion(journals) {
+    const container = document.getElementById("journal-list-container");
+    const badge = document.getElementById("journal-count-badge");
+    if (badge) badge.textContent = `${journals.length} Entries`;
+    if (!container) return;
 
-                    <div class="relative">
-                        <div id="${postId}-body" class="blog-content prose prose-invert prose-headings:font-heading prose-headings:text-cyberCyan prose-headings:text-base prose-headings:mt-4 prose-headings:mb-2 prose-p:my-2 prose-ul:my-2 prose-li:my-0.5 prose-img:rounded-xl prose-img:border prose-img:border-slate-700 max-w-none text-slate-300 text-sm leading-relaxed transition-all duration-300 ${isExpanded ? '' : 'max-h-44 overflow-hidden'}">
-                            ${markdownHtml}
-                        </div>
-                        <div id="${postId}-fade" class="${isExpanded ? 'hidden' : ''} pointer-events-none absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#0b1120] to-transparent"></div>
+    container.innerHTML = journals.map((entry, idx) => {
+        const storyLinksHtml = (entry.stories || []).map(storyFile => {
+            const sIdx = storiesData.findIndex(s => s.filename === storyFile);
+            const sObj = storiesData[sIdx];
+            if (!sObj) return "";
+            return `<button onclick="openStoryModal(${sIdx})" class="px-2 py-0.5 rounded bg-cyan-500/10 hover:bg-cyan-500/20 text-cyberCyan border border-cyan-500/30 text-[10px] font-code transition-colors">
+                Story: ${sObj.title}
+            </button>`;
+        }).join("");
+
+        return `
+            <div data-journal-file="${entry.filename}" class="journal-item glass-card rounded-xl border border-slate-800 overflow-hidden scroll-mt-28">
+                <button onclick="toggleJournalRow(this)" class="w-full px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-left hover:bg-slate-900/50 transition-colors">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="font-code text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded">
+                            ${entry.date}
+                        </span>
+                        <h3 class="font-heading text-sm sm:text-base font-bold text-white">${entry.title}</h3>
                     </div>
-
-                    <div class="pt-2">
-                        <button onclick="togglePostExpand('${postId}')" id="${postId}-btn" class="inline-flex items-center gap-1.5 text-xs font-code font-semibold text-cyberCyan hover:text-white transition-colors">
-                            <span>${isExpanded ? 'Collapse Log' : 'Read Full Log'}</span>
-                            <i data-lucide="${isExpanded ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
-                        </button>
+                    <i data-lucide="${idx === 0 ? "chevron-up" : "chevron-down"}" class="journal-chevron w-4 h-4 text-cyberCyan shrink-0"></i>
+                </button>
+                <div class="journal-body ${idx === 0 ? "" : "hidden"} px-5 pb-5 pt-3 border-t border-slate-800/70 space-y-3">
+                    ${storyLinksHtml ? `<div class="flex flex-wrap items-center gap-1.5"><span class="font-code text-[10px] text-slate-400 uppercase mr-1">Featured In:</span>${storyLinksHtml}</div>` : ""}
+                    <div class="prose prose-invert prose-headings:font-heading prose-headings:text-cyberCyan prose-headings:text-sm max-w-none text-slate-300 text-sm leading-relaxed">
+                        ${entry.html}
                     </div>
-                </article>
-            `;
-        })
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function openStoryModal(idx) {
+    const story = storiesData[idx];
+    if (!story) return;
+
+    document.getElementById("modal-meta").textContent = `${story.date} • ${story.category || "Engineering Story"}`;
+    document.getElementById("modal-title").textContent = story.title;
+    document.getElementById("modal-tags").innerHTML = (story.tags || [])
+        .map(t => `<span class="px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 text-xs font-code">${t}</span>`)
+        .join("");
+
+    // Dynamically match ADRs from decisions.json where adr.stories includes this story
+    const cleanFilename = story.filename.replace(/^stories\//, "");
+    const relatedAdrs = decisionsData.filter(adr =>
+        (adr.stories || []).some(s => s.replace(/^stories\//, "") === cleanFilename)
     );
 
-    container.innerHTML = renderedPosts.join("");
+    const adrBlock = relatedAdrs.length > 0
+        ? `<div class="mt-6 pt-4 border-t border-slate-800 space-y-2">
+             <p class="font-code text-xs text-cyberCyan uppercase font-bold">Related Engineering Decisions (${relatedAdrs.length}):</p>
+             <div class="flex flex-wrap gap-2">
+                 ${relatedAdrs.map(adr => `
+                     <a href="about.html?adr=${encodeURIComponent(adr.id)}#decisions" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-xs font-code text-cyberCyan transition-colors">
+                         <span>${adr.id}: ${adr.title}</span>
+                         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                     </a>
+                 `).join("")}
+             </div>
+           </div>`
+        : "";
 
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
+    const linkedJournalsHtml = (story.journal_refs || []).map(jFile => {
+        const jObj = journalsData.find(j => j.filename === jFile);
+        const label = jObj ? `${jObj.date}: ${jObj.title}` : jFile;
+        return `<button onclick="jumpToJournal('${jFile}')" class="text-left px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-code text-emerald-400 transition-colors">
+            ↳ ${label}
+        </button>`;
+    }).join("");
+
+    const refsBlock = linkedJournalsHtml
+        ? `<div class="mt-5 pt-4 border-t border-slate-800 space-y-2">
+             <p class="font-code text-xs text-slate-400 uppercase font-bold">Supporting Session Journals (${story.journal_refs.length}):</p>
+             <div class="flex flex-col gap-1.5">${linkedJournalsHtml}</div>
+           </div>`
+        : "";
+
+    document.getElementById("modal-body").innerHTML = story.html + adrBlock + refsBlock;
+    document.getElementById("log-modal").classList.remove("hidden");
+    document.body.classList.add("overflow-hidden");
+    if (typeof lucide !== "undefined") lucide.createIcons();
+}
+
+function jumpToJournal(journalFilename) {
+    closeLogModal();
+    const target = document.querySelector(`[data-journal-file="${journalFilename}"]`);
+    if (!target) return;
+
+    const body = target.querySelector(".journal-body");
+    const icon = target.querySelector(".journal-chevron");
+    if (body) body.classList.remove("hidden");
+    if (icon) icon.setAttribute("data-lucide", "chevron-up");
+
+    target.classList.add("border-emerald-400");
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (typeof lucide !== "undefined") lucide.createIcons();
+}
+
+function handleUrlDeepLinks() {
+    const params = new URLSearchParams(window.location.search);
+    const storyParam = params.get("story");
+    const journalParam = params.get("journal");
+
+    if (storyParam) {
+        const cleanStory = storyParam.replace(/^stories\//, "");
+        const idx = storiesData.findIndex(s => s.filename === cleanStory || s.filename === storyParam);
+        if (idx !== -1) openStoryModal(idx);
+    } else if (journalParam) {
+        jumpToJournal(journalParam);
     }
 }
 
-function togglePostExpand(postId) {
-    const body = document.getElementById(`${postId}-body`);
-    const fade = document.getElementById(`${postId}-fade`);
-    const btn = document.getElementById(`${postId}-btn`);
-    if (!body || !btn) return;
+function toggleJournalRow(btn) {
+    const item = btn.closest(".journal-item");
+    const body = item.querySelector(".journal-body");
+    const icon = item.querySelector(".journal-chevron");
+    const willOpen = body.classList.contains("hidden");
 
-    const isCollapsed = body.classList.contains("max-h-44");
-    if (isCollapsed) {
-        body.classList.remove("max-h-44", "overflow-hidden");
-        if (fade) fade.classList.add("hidden");
-        btn.innerHTML = `<span>Collapse Log</span><i data-lucide="chevron-up" class="w-4 h-4"></i>`;
-    } else {
-        body.classList.add("max-h-44", "overflow-hidden");
-        if (fade) fade.classList.remove("hidden");
-        btn.innerHTML = `<span>Read Full Log</span><i data-lucide="chevron-down" class="w-4 h-4"></i>`;
-    }
-
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
+    body.classList.toggle("hidden");
+    if (icon) icon.setAttribute("data-lucide", willOpen ? "chevron-up" : "chevron-down");
+    if (typeof lucide !== "undefined") lucide.createIcons();
 }
 
-function updateArchiveButtonsUI(showArchived) {
-    const activeBtn = document.getElementById("filter-active");
-    const archivedBtn = document.getElementById("filter-archived");
-    if (!activeBtn || !archivedBtn) return;
-
-    activeBtn.className = !showArchived
-        ? "px-3 py-2 rounded-lg bg-cyberCyan/20 text-cyberCyan border border-cyberCyan/40 text-left font-bold transition-colors"
-        : "px-3 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 text-left hover:text-white transition-colors";
-    archivedBtn.className = showArchived
-        ? "px-3 py-2 rounded-lg bg-cyberCyan/20 text-cyberCyan border border-cyberCyan/40 text-left font-bold transition-colors"
-        : "px-3 py-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 text-left hover:text-white transition-colors";
+function toggleAllJournals(expand) {
+    document.querySelectorAll(".journal-item").forEach(item => {
+        const body = item.querySelector(".journal-body");
+        const icon = item.querySelector(".journal-chevron");
+        if (body) body.classList.toggle("hidden", !expand);
+        if (icon) icon.setAttribute("data-lucide", expand ? "chevron-up" : "chevron-down");
+    });
+    if (typeof lucide !== "undefined") lucide.createIcons();
 }
 
-function updateSidebarControls(posts, selectedTag) {
-    // Populate Subsystem Tag Filter if #tag-filter-container exists in blog.html
+function closeLogModal() {
+    const modal = document.getElementById("log-modal");
+    if (modal) modal.classList.add("hidden");
+    document.body.classList.remove("overflow-hidden");
+}
+
+function renderSidebarControls() {
     const tagContainer = document.getElementById("tag-filter-container");
     if (tagContainer) {
-        const uniqueTags = ["ALL", ...new Set(posts.flatMap(p => p.tags || []))];
-        tagContainer.innerHTML = uniqueTags.map(tag => {
-            const active = tag === selectedTag;
-            return `<button onclick="filterByTag('${tag}')" class="px-2.5 py-1 rounded-md font-code text-[11px] border transition-colors ${
-                active
+        const tags = ["ALL", ...new Set(storiesData.flatMap(s => s.tags || []))];
+        tagContainer.innerHTML = tags.map(tag => `
+            <button onclick="filterByTag('${tag}')" class="px-2 py-1 rounded-md font-code text-[10px] border transition-colors ${
+                tag === currentTag
                     ? "bg-cyberCyan/20 text-cyberCyan border-cyberCyan/50 font-bold"
                     : "bg-slate-900/80 text-slate-400 border-slate-800 hover:text-white"
-            }">${tag}</button>`;
-        }).join("");
+            }">${tag}</button>
+        `).join("");
     }
 
-    // Populate Quick-Jump Index if #quick-jump-list exists in blog.html
     const jumpList = document.getElementById("quick-jump-list");
     if (jumpList) {
-        jumpList.innerHTML = posts.map((post, idx) => ``).join("");
+        jumpList.innerHTML = storiesData.map((s, idx) => `
+            <li>
+                <button onclick="openStoryModal(${idx})" class="w-full text-left py-1 text-slate-400 hover:text-cyberCyan truncate transition-colors">
+                    <span class="text-cyberCyan mr-1">★</span>${s.title}
+                </button>
+            </li>
+        `).join("");
     }
 }

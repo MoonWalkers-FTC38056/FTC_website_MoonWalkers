@@ -1,0 +1,90 @@
+[
+  {
+    "id": "m01",
+    "date": "2026-09-20",
+    "title": "Started our FTC robot build",
+    "status": "proposed date",
+    "story": "stories/01-from-lego-to-metal.md",
+    "journal": "journal/2026-09-20-getting-started-with-our-robot-build.md"
+  },
+  {
+    "id": "m02",
+    "date": "2026-10-04",
+    "title": "Explored Control Hub, color and distance sensing",
+    "status": "proposed date",
+    "story": "stories/01-from-lego-to-metal.md",
+    "journal": "journal/2026-10-04-learning-the-control-hub-and-sensors.md"
+  },
+  {
+    "id": "m03",
+    "date": "2026-11-02",
+    "title": "Achieved gamepad-controlled servo movement",
+    "status": "recorded",
+    "story": "stories/02-making-our-robot-move.md",
+    "journal": "journal/2026-11-02-from-servo-commands-to-gamepad-control.md"
+  },
+  {
+    "id": "m04",
+    "date": "2026-11-23",
+    "title": "First successful Pollen launch",
+    "status": "recorded",
+    "story": "stories/04-the-science-behind-our-launcher.md",
+    "journal": "journal/2026-11-23-first-successful-launch-and-controlled-drive-movement.md"
+  },
+  {
+    "id": "m05",
+    "date": "2026-11-23",
+    "title": "Demonstrated joystick driving and commanded 300 mm movement",
+    "status": "recorded",
+    "story": "stories/02-making-our-robot-move.md",
+    "journal": "journal/2026-11-23-first-successful-launch-and-controlled-drive-movement.md"
+  },
+  {
+    "id": "m06",
+    "date": "2026-11-30",
+    "title": "Collected and retained four Pollen in one cycle",
+    "status": "recorded",
+    "story": "stories/03-four-pollen-one-robot.md",
+    "journal": "journal/2026-11-30-four-pollen-intake-and-strategy-based-requirements.md"
+  },
+  {
+    "id": "m07",
+    "date": "2026-12-07",
+    "title": "Evaluated Road Runner trajectory planning",
+    "status": "recorded",
+    "story": "stories/05-why-we-chose-our-own-autonomous.md",
+    "journal": "journal/2026-12-07-launcher-clearance-and-autonomous-pathing-evaluation.md"
+  },
+  {
+    "id": "m08",
+    "date": "2026-12-08",
+    "title": "Evaluated redesigned windmill and weighted flywheel",
+    "status": "design evaluation",
+    "story": "stories/04-the-science-behind-our-launcher.md",
+    "journal": "journal/2026-12-08-windmill-blade-concepts-and-launcher-reliability.md"
+  },
+  {
+    "id": "m09",
+    "date": "2026-12-11",
+    "title": "Completed first actual-field test",
+    "status": "recorded",
+    "story": "stories/06-our-first-ftc-scrimmage.md",
+    "journal": "journal/2026-12-11-first-full-field-test-and-external-design-feedback.md"
+  },
+  {
+    "id": "m10",
+    "date": "2026-12-12",
+    "title": "First scrimmage: 6th of 13 teams; scored in Hive",
+    "status": "recorded",
+    "story": "stories/06-our-first-ftc-scrimmage.md",
+    "journal": "journal/2026-12-12-our-first-scrimmage-real-match-experience.md"
+  },
+  {
+    "id": "m11",
+    "date": "2026-12-15",
+    "title": "Selected fixed launcher over turret and planned structural redesign",
+    "status": "design decision",
+    "story": "stories/07-redesigning-for-reliability.md",
+    "journal": "journal/2026-12-15-rebuilding-for-reliability-after-scrimmage.md"
+  }
+]

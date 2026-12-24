@@ -1,0 +1,69 @@
+[
+  {
+    "id": "ADR-001",
+    "filename": "decisions/engineering-decision-autonomous-architecture.md",
+    "title": "Autonomous Architecture Decision: Build for the Robot We Have",
+    "status": "Chosen",
+    "date": "2026-10-04",
+    "stories": ["05-why-we-chose-our-own-autonomous.md"]
+  },
+  {
+    "id": "ADR-001",
+    "filename": "decisions/ADR-001-ftc-sdk-fsm-vs-pathing-frameworks.md",
+    "title": "FTC SDK FSM Instead of Advanced Pathing Frameworks",
+    "status": "Chosen",
+    "date": "2026-10-25",
+    "stories": ["05-why-we-chose-our-own-autonomous.md"]
+  },
+  {
+    "id": "ADR-002",
+    "filename": "decisions/ADR-002-no-nectar-launching.md",
+    "title": "No Nectar Launching with the Current Chute",
+    "status": "Chosen",
+    "date": "2026-11-30",
+    "stories": ["03-four-pollen-one-robot.md"]
+  },
+  {
+    "id": "ADR-003",
+    "filename": "decisions/ADR-003-no-flower-scoring.md",
+    "title": "No Pollen or Nectar Scoring in the Flower",
+    "status": "Chosen; detailed rationale pending",
+    "date": "2026-11-30",
+    "stories": ["07-redesigning-for-reliability.md"]
+  },
+  {
+    "id": "ADR-004",
+    "filename": "decisions/ADR-004-custom-windmill-paddles-vs-stock-feeder.md",
+    "title": "Custom Windmill Paddles Instead of the Stock Feeder",
+    "status": "Design selected; repeated testing pending",
+    "date": "2026-12-08",
+    "stories": ["03-four-pollen-one-robot.md"]
+  },
+  {
+    "id": "ADR-005",
+    "filename": "decisions/ADR-005-weighted-single-flywheel-vs-dual-motor.md",
+    "title": "Weighted Single Flywheel Instead of a Dual-Motor Launcher",
+    "status": "Design selected; performance not independently verified",
+    "date": "2026-12-11",
+    "stories": ["04-the-science-behind-our-launcher.md"]
+  },
+  {
+    "id": "ADR-006",
+    "filename": "decisions/ADR-006-fixed-launcher-vs-rotating-turret.md",
+    "title": "Fixed Launcher Instead of a Rotating Turret",
+    "status": "Chosen",
+    "date": "2026-12-14",
+    "stories": [
+      "04-the-science-behind-our-launcher.md",
+      "07-redesigning-for-reliability.md"
+    ]
+  },
+  {
+    "id": "ADR-007",
+    "filename": "decisions/ADR-007-polycarbonate-vs-plastic-gridplates.md",
+    "title": "Polycarbonate Panels Instead of Stock Plastic Gridplates",
+    "status": "Design selected; installation not independently verified",
+    "date": "2026-12-18",
+    "stories": ["07-redesigning-for-reliability.md"]
+  }
+]

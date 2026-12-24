@@ -4,12 +4,12 @@
 
 const navLinks = [
     { name: "Home", href: "index.html" },
-    { name: "Our FLL Story", href: "journey.html" },
+    { name: "Our Journey", href: "journey.html" },
     { name: "Meet The Team", href: "team.html" },
-    { name: "Trophies", href: "achievements.html" },
+    { name: "Milestones", href: "achievements.html" },
     { name: "Engineering Blogs", href: "blog.html" },
     { name: "Outreach", href: "connect.html" },
-    { name: "About Us", href: "about.html" },
+    { name: "The Robot", href: "about.html" },
     { name: "Sponsor Us", href: "sponsors.html", isCta: true }
 ];
 
@@ -60,12 +60,12 @@ function renderNavigation() {
     mobileNav.innerHTML = mobileHtml;
 
     // Setup Mobile Menu Toggle Switch
-    const mobileBtn = document.getElementById("mobileMenuBtn");
+    /*const mobileBtn = document.getElementById("mobileMenuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
 
     if (mobileBtn && mobileMenu) {
         mobileBtn.addEventListener("click", () => {
             mobileMenu.classList.toggle("hidden");
         });
-    }
+    }*/
 }

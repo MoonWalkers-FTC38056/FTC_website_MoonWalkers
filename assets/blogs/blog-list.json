@@ -1,61 +1,104 @@
 [
   {
-    "filename": "7-15-26.md",
-    "title": "Blog Log #1: Unboxing the goBILDA Kit",
-    "date": "September 15, 2026",
-    "archived": false
+    "filename": "01-from-lego-to-metal.md",
+    "title": "From LEGO to Metal: Our Journey into FTC Robotics",
+    "date": "October 18, 2026",
+    "author": "MoonWalkers",
+    "tags": ["Robot Build", "Learning", "Hardware"],
+    "archived": false,
+    "category": "Engineering Stories",
+    "journal_refs": [
+      "journal/2026-09-20-getting-started-with-our-robot-build.md",
+      "journal/2026-10-04-learning-the-control-hub-and-sensors.md",
+      "journal/2026-10-18-from-mechanical-assembly-to-subsystem-testing.md"
+    ]
   },
   {
-    "filename": "4-10-26.md",
-    "title": "Throwback: Our Final FLL Championship Run",
-    "date": "April 10, 2026",
-    "archived": true
+    "filename": "02-four-pollen-one-robot.md",
+    "title": "Four Pollen, One Robot: Engineering Our Intake System",
+    "date": "November 30, 2026",
+    "author": "MoonWalkers",
+    "tags": ["Intake", "CAD", "Iteration"],
+    "archived": false,
+    "category": "Engineering Stories",
+    "journal_refs": [
+      "journal/2026-11-18-intake-success-and-the-first-launcher-experiments.md",
+      "journal/2026-11-30-four-pollen-intake-and-strategy-based-requirements.md",
+      "journal/2026-12-08-windmill-blade-concepts-and-launcher-reliability.md",
+      "journal/2026-12-15-rebuilding-for-reliability-after-scrimmage.md"
+    ]
   },
-    {
-    "filename": "11-2-26.md",
-    "title": "11/2/2026 the great blog recording by Karun 😁",
-    "date": "November 2, 2026",
-    "archived": false
+  {
+    "filename": "03-making-our-robot-move.md",
+    "title": "Making Our Robot Move: From First Code to Autonomous Control",
+    "date": "December 2, 2026",
+    "author": "MoonWalkers",
+    "tags": ["Software", "Control Hub", "Autonomous"],
+    "archived": false,
+    "category": "Engineering Stories",
+    "journal_refs": [
+      "journal/2026-11-02-from-servo-commands-to-gamepad-control.md",
+      "journal/2026-11-11-prototype-testing-exposes-mechanical-interference.md",
+      "journal/2026-11-23-first-successful-launch-and-controlled-drive-movement.md",
+      "journal/2026-12-02-autonomous-foundations,-sensors-and-robot-math.md"
+    ]
   },
-    {
-  "filename": "11-7-26.md",
-  "title": "11/7/2026 blog recording by karun",
-  "date": "November 7, 2026",
-  "archived": false
- },
-    {
-  "filename": "11-18-26.md",
-  "title": "11/18/2026 blog recording by Archit",
-  "date": "November 18, 2026",
-  "archived": false
-    },
-{
-  "filename": "11-23-26.md",
-  "title": "11/23/2026 blog recording by Karun",
-  "date": "November 23, 2026",
-  "archived": false
-},
-{
-  "filename": "11-26-26.md", 
-  "title": "11/26/2026 blog recording by Karun",
-  "date": "November 26, 2026",
-  "archived": false
-},{
-  "filename": "11-30-26.md", 
-  "title": "11/30/2026 blog recording by Karun",
-  "date": "November 30, 2026",
-  "archived": false
-},
-    {
-  "filename": "12-2-26.md", 
-  "title": "12/2/2026 blog recording by Karun",
-  "date": "December 2, 2026",
-  "archived": false
-},    
-    {
-  "filename": "12-7-26.md", 
-  "title": "12/7/2026 blog recording by Karun",
-  "date": "December 7, 2026",
-  "archived": false
-}
-] 
+  {
+    "filename": "04-why-we-chose-our-own-autonomous.md",
+    "title": "Why We Chose Our Own Autonomous System Instead of Road Runner",
+    "date": "December 7, 2026",
+    "author": "MoonWalkers",
+    "tags": ["Autonomous", "FSM", "Architecture"],
+    "archived": false,
+    "category": "Engineering Stories",
+    "journal_refs": [
+      "journal/2026-11-23-first-successful-launch-and-controlled-drive-movement.md",
+      "journal/2026-12-02-autonomous-foundations,-sensors-and-robot-math.md",
+      "journal/2026-12-07-launcher-clearance-and-autonomous-pathing-evaluation.md"
+    ]
+  },
+  {
+    "filename": "05-the-science-behind-our-launcher.md",
+    "title": "The Science Behind Our Launcher: From Failed Shots to Flywheel Physics",
+    "date": "December 8, 2026",
+    "author": "MoonWalkers",
+    "tags": ["Launcher", "Physics", "Design"],
+    "archived": false,
+    "category": "Engineering Stories",
+    "journal_refs": [
+      "journal/2026-11-18-intake-success-and-the-first-launcher-experiments.md",
+      "journal/2026-11-23-first-successful-launch-and-controlled-drive-movement.md",
+      "journal/2026-12-07-launcher-clearance-and-autonomous-pathing-evaluation.md",
+      "journal/2026-12-08-windmill-blade-concepts-and-launcher-reliability.md",
+      "journal/2026-12-15-rebuilding-for-reliability-after-scrimmage.md"
+    ]
+  },
+  {
+    "filename": "06-our-first-ftc-scrimmage.md",
+    "title": "Our First FTC Scrimmage: What Competition Taught Us",
+    "date": "December 12, 2026",
+    "author": "MoonWalkers",
+    "tags": ["Scrimmage", "Milestone", "Teamwork"],
+    "archived": false,
+    "category": "Engineering Stories",
+    "journal_refs": [
+      "journal/2026-12-11-first-full-field-test-and-external-design-feedback.md",
+      "journal/2026-12-12-our-first-scrimmage-real-match-experience.md"
+    ]
+  },
+  {
+    "filename": "07-redesigning-for-reliability.md",
+    "title": "Redesigning for Reliability: When Testing Breaks the Robot",
+    "date": "December 15, 2026",
+    "author": "MoonWalkers",
+    "tags": ["Reliability", "CAD", "Decision"],
+    "archived": false,
+    "category": "Engineering Stories",
+    "journal_refs": [
+      "journal/2026-12-07-launcher-clearance-and-autonomous-pathing-evaluation.md",
+      "journal/2026-12-08-windmill-blade-concepts-and-launcher-reliability.md",
+      "journal/2026-12-12-our-first-scrimmage-real-match-experience.md",
+      "journal/2026-12-15-rebuilding-for-reliability-after-scrimmage.md"
+    ]
+  }
+]

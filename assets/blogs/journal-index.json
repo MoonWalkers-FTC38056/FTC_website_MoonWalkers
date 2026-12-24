@@ -1,0 +1,136 @@
+[
+  {
+    "filename": "journal/2026-09-20-getting-started-with-our-robot-build.md",
+    "date": "2026-09-20",
+    "stories": [
+      "01-from-lego-to-metal.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-10-04-learning-the-control-hub-and-sensors.md",
+    "date": "2026-10-04",
+    "stories": [
+      "01-from-lego-to-metal.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-10-18-from-mechanical-assembly-to-subsystem-testing.md",
+    "date": "2026-10-18",
+    "stories": [
+      "01-from-lego-to-metal.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-10-25-ftc-sdk-pivot.md",
+    "date": "2026-10-25",
+    "stories": [
+      "02-making-our-robot-move.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-11-02-from-servo-commands-to-gamepad-control.md",
+    "date": "2026-11-02",
+    "stories": [
+      "02-making-our-robot-move.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-11-11-prototype-testing-exposes-mechanical-interference.md",
+    "date": "2026-11-11",
+    "stories": [
+      "02-making-our-robot-move.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-11-18-intake-success-and-the-first-launcher-experiments.md",
+    "date": "2026-11-18",
+    "stories": [
+      "03-four-pollen-one-robot.md",
+      "04-the-science-behind-our-launcher.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-11-23-first-successful-launch-and-controlled-drive-movement.md",
+    "date": "2026-11-23",
+    "stories": [
+      "02-making-our-robot-move.md",
+      "04-the-science-behind-our-launcher.md",
+      "05-why-we-chose-our-own-autonomous.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-11-30-four-pollen-intake-and-strategy-based-requirements.md",
+    "date": "2026-11-30",
+    "stories": [
+      "03-four-pollen-one-robot.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-12-02-autonomous-foundations,-sensors-and-robot-math.md",
+    "date": "2026-12-02",
+    "stories": [
+      "02-making-our-robot-move.md",
+      "05-why-we-chose-our-own-autonomous.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-12-07-launcher-clearance-and-autonomous-pathing-evaluation.md",
+    "date": "2026-12-07",
+    "stories": [
+      "04-the-science-behind-our-launcher.md",
+      "05-why-we-chose-our-own-autonomous.md",
+      "07-redesigning-for-reliability.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-12-08-windmill-blade-concepts-and-launcher-reliability.md",
+    "date": "2026-12-08",
+    "stories": [
+      "03-four-pollen-one-robot.md",
+      "04-the-science-behind-our-launcher.md",
+      "07-redesigning-for-reliability.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-12-11-first-full-field-test-and-external-design-feedback.md",
+    "date": "2026-12-11",
+    "stories": [
+      "06-our-first-ftc-scrimmage.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-12-12-our-first-scrimmage-real-match-experience.md",
+    "date": "2026-12-12",
+    "stories": [
+      "06-our-first-ftc-scrimmage.md",
+      "07-redesigning-for-reliability.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-12-15-rebuilding-for-reliability-after-scrimmage.md",
+    "date": "2026-12-15",
+    "stories": [
+      "03-four-pollen-one-robot.md",
+      "04-the-science-behind-our-launcher.md",
+      "07-redesigning-for-reliability.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-12-18-.md",
+    "date": "2026-12-18",
+    "stories": [
+      "03-four-pollen-one-robot.md",
+      "04-the-science-behind-our-launcher.md",
+      "07-redesigning-for-reliability.md"
+    ]
+  },
+  {
+    "filename": "journal/2026-12-23-qualifier-ready.md",
+    "date": "2026-12-23",
+    "stories": [
+      "03-four-pollen-one-robot.md",
+      "04-the-science-behind-our-launcher.md",
+      "07-redesigning-for-reliability.md"
+    ]
+  }
+]
