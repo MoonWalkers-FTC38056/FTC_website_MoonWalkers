@@ -20,10 +20,12 @@ document.addEventListener("DOMContentLoaded", () => {
 function renderNavigation() {
     const desktopNav = document.getElementById("desktop-nav");
     const mobileNav = document.getElementById("mobile-nav-links");
-    
+
     if (!desktopNav || !mobileNav) return;
 
-    // Detect current page filename (e.g., "about.html" or "index.html")
+    // Tighten desktop nav spacing & force single-line items
+    desktopNav.className = "hidden lg:flex items-center gap-4 xl:gap-6 ml-6 text-[11px] font-heading font-semibold uppercase tracking-wider whitespace-nowrap";
+
     const currentPath = window.location.pathname.split("/").pop() || "index.html";
 
     let desktopHtml = "";
@@ -32,10 +34,9 @@ function renderNavigation() {
     navLinks.forEach(link => {
         const isActive = currentPath === link.href;
 
-        // Render Call-to-Action button vs Standard Nav Link
         if (link.isCta) {
             desktopHtml += `
-                <a href="${link.href}" class="bg-cyberCyan text-black px-4 py-2 rounded-lg font-extrabold hover:bg-cyan-300 transition">
+                <a href="${link.href}" class="bg-cyberCyan text-black px-3.5 py-2 rounded-lg font-extrabold hover:bg-cyan-300 transition whitespace-nowrap shrink-0">
                     ${link.name}
                 </a>`;
             mobileHtml += `
@@ -43,12 +44,12 @@ function renderNavigation() {
                     ${link.name}
                 </a>`;
         } else {
-            const activeDesktopClasses = isActive 
-                ? "text-cyberCyan border-b-2 border-cyberCyan pb-1" 
-                : "text-slate-300 hover:text-cyberCyan transition-colors";
-            
-            const activeMobileClasses = isActive 
-                ? "text-cyberCyan font-bold" 
+            const activeDesktopClasses = isActive
+                ? "text-cyberCyan border-b-2 border-cyberCyan pb-1 whitespace-nowrap"
+                : "text-slate-300 hover:text-cyberCyan transition-colors whitespace-nowrap";
+
+            const activeMobileClasses = isActive
+                ? "text-cyberCyan font-bold"
                 : "text-slate-300 hover:text-cyberCyan";
 
             desktopHtml += `<a href="${link.href}" class="${activeDesktopClasses}">${link.name}</a>`;
@@ -58,14 +59,4 @@ function renderNavigation() {
 
     desktopNav.innerHTML = desktopHtml;
     mobileNav.innerHTML = mobileHtml;
-
-    // Setup Mobile Menu Toggle Switch
-    /*const mobileBtn = document.getElementById("mobileMenuBtn");
-    const mobileMenu = document.getElementById("mobileMenu");
-
-    if (mobileBtn && mobileMenu) {
-        mobileBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
-        });
-    }*/
 }

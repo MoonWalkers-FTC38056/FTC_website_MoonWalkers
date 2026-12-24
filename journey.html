@@ -78,10 +78,42 @@
             <button onclick="filterMilestones('design', this)" class="milestone-filter px-4 py-2 rounded-xl bg-slate-900 text-slate-400 border border-slate-800 hover:text-white">Design Evaluations</button>
         </section>
 
-        <!-- DYNAMIC TIMELINE CONTAINER -->
-        <section id="timeline-container" class="relative border-l-2 border-cyan-500/30 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-6">
+        <!-- ALTERNATING LEFT/RIGHT CENTER-LINE TIMELINE -->
+        <section id="timeline-container" class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-cyan-500/40 before:to-transparent">
+
+            <!-- Timeline Item 1 (Left on Desktop) -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border border-cyan-400/50 bg-slate-900 text-cyberCyan shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                    <i data-lucide="blocks" class="w-5 h-5"></i>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-2xl border border-slate-800">
+                    <span class="font-code text-xs text-cyberCyan font-semibold">2022 – 2025 // LEGACY</span>
+                    <h3 class="font-heading text-xl font-bold text-white mt-1">The FLL Championship Era</h3>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                        We started by putting LEGO bricks together for our first robots. Early on, we didn't even know there was an Innovation Project—but as we improved, we moved from Block Coding to Python with guidance from our coaches.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Timeline Item 2 (Right on Desktop) -->
+            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                <div class="flex items-center justify-center w-10 h-10 rounded-full border border-cyan-400/50 bg-slate-900 text-cyberCyan shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+                <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-2xl border border-cyan-500/30">
+                    <span class="font-code text-xs text-cyberCyan font-semibold">2026 // ROOKIE TRANSITION</span>
+                    <h3 class="font-heading text-xl font-bold text-white mt-1">Stepping Into FTC #38056</h3>
+                    <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                        We began by unboxing our goBILDA kit and experimenting with planetary gearmotors. At first, launching balls looked simple—until real-world testing taught us the physics of flywheel inertia and the quirks of Java control loops.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dynamic Milestones from milestones.json will be appended alternating Left / Right here -->
+        </section> 
+        <!--section id="timeline-container" class="relative border-l-2 border-cyan-500/30 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-6">
             <p class="font-code text-xs text-slate-400">Loading season milestones...</p>
-        </section>
+        </section-->
 
         <!-- BOTTOM NAVIGATION -->
         <section class="text-center pt-4 flex flex-wrap justify-center gap-4">
@@ -103,49 +135,53 @@
         let allMilestones = [];
 
         document.addEventListener("DOMContentLoaded", async () => {
-            const container = document.getElementById("timeline-container");
             try {
                 const res = await fetch("assets/blogs/milestones.json?v=" + Date.now());
                 if (!res.ok) throw new Error("Failed to load milestones");
                 allMilestones = await res.json();
                 renderMilestones(allMilestones);
-            } catch {
-                container.innerHTML = `<p class="text-red-400 font-code text-xs">Failed to load assets/blogs/milestones.json</p>`;
+            } catch (err) {
+                console.error(err);
             }
         });
 
         function renderMilestones(items) {
             const container = document.getElementById("timeline-container");
-            container.innerHTML = items.map(m => {
-                const isDesign = m.status.includes("design");
-                const isProposed = m.status.includes("proposed");
-                const badgeColor = isDesign
-                    ? "bg-amber-500/10 text-amber-400 border-amber-500/30"
-                    : isProposed
-                        ? "bg-slate-800 text-slate-300 border-slate-700"
-                        : "bg-emerald-500/10 text-emerald-400 border-emerald-500/30";
+            // Keep the first 2 static legacy/transition items, replace dynamic ones
+            container.querySelectorAll(".dynamic-milestone").forEach(el => el.remove());
 
+            const dynamicHtml = items.map(m => {
+                const isDesign = m.status.includes("design");
+                const badgeStyle = isDesign
+                    ? "bg-amber-500/10 text-amber-400 border-amber-500/30"
+                    : "bg-emerald-500/10 text-emerald-400 border-emerald-500/30";
                 const storyFile = m.story.replace(/^stories\//, "");
+
                 return `
-                    <div class="relative glass-card p-5 sm:p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-colors space-y-3">
-                        <span class="absolute -left-[33px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-cyberCyan shadow-[0_0_8px_#00f2fe]"></span>
-                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-code">
-                            <span class="text-cyberCyan font-bold uppercase">${m.id} // ${m.date}</span>
-                            <span class="px-2.5 py-0.5 rounded border text-[10px] uppercase font-bold ${badgeColor}">${m.status}</span>
+                    <div class="dynamic-milestone relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full border border-cyan-400/50 bg-slate-900 text-cyberCyan shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                            <i data-lucide="${isDesign ? "sliders" : "check-circle-2"}" class="w-5 h-5"></i>
                         </div>
-                        <h3 class="font-heading text-lg font-bold text-white">${m.title}</h3>
-                        <div class="flex flex-wrap gap-3 pt-2 border-t border-slate-800/80 font-code text-xs">
-                            <a href="blog.html?story=${encodeURIComponent(storyFile)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyberCyan border border-cyan-500/30 transition-colors">
-                                <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Read Engineering Story
-                            </a>
-                            <a href="blog.html?journal=${encodeURIComponent(m.journal)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition-colors">
-                                <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-400"></i> Inspect Session Journal
-                            </a>
+                        <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass-card p-6 rounded-2xl border border-slate-800 hover:border-cyan-500/40 transition-colors space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-code">
+                                <span class="text-cyberCyan font-semibold uppercase">${m.id} // ${m.date}</span>
+                                <span class="px-2 py-0.5 rounded border text-[10px] uppercase font-bold ${badgeStyle}">${m.status}</span>
+                            </div>
+                            <h3 class="font-heading text-lg font-bold text-white">${m.title}</h3>
+                            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80 font-code text-[11px]">
+                                <a href="blog.html?story=${encodeURIComponent(storyFile)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyberCyan border border-cyan-500/30 transition-colors">
+                                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Story
+                                </a>
+                                <a href="blog.html?journal=${encodeURIComponent(m.journal)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 transition-colors">
+                                    <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-400"></i> Journal
+                                </a>
+                            </div>
                         </div>
                     </div>
                 `;
             }).join("");
 
+            container.insertAdjacentHTML("beforeend", dynamicHtml);
             if (typeof lucide !== "undefined") lucide.createIcons();
         }
 
