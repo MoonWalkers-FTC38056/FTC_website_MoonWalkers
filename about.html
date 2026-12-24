@@ -228,7 +228,7 @@
                         ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                         : "bg-amber-500/10 text-amber-400 border-amber-500/30";
 
-                    const isOpen = targetAdr ? adr.id === targetAdr : idx === 0;
+                    const isOpen = targetAdr ? adr.id === targetAdr : false;
 
                     const storyButtons = (adr.stories || []).map(sFile => {
                         const clean = sFile.replace(/^stories\//, "");

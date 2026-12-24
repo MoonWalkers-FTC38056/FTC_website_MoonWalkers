@@ -25,12 +25,14 @@ function resolveMdPath(filename, defaultFolder = "") {
 
 async function initConnectedBlog() {
     try {
-        const [storiesRes, journalsRes, decisionsRes] = await Promise.all([
+        const [storiesRes, jPrimaryRes, decisionsRes] = await Promise.all([
             fetch("assets/blogs/blog-list.json?v=" + Date.now()),
-            fetch("assets/blogs/journal-list.json?v=" + Date.now()),
+            fetch("assets/blogs/journal-index.json?v=" + Date.now()),
             fetch("assets/blogs/decisions.json?v=" + Date.now())
         ]);
-
+        const journalsRes = jPrimaryRes.ok
+            ? jPrimaryRes
+            : await fetch("assets/blogs/journal-list.json?v=" + Date.now());
         const rawStories = storiesRes.ok ? await storiesRes.json() : [];
         const rawJournals = journalsRes.ok ? await journalsRes.json() : [];
         decisionsData = decisionsRes.ok ? await decisionsRes.json() : [];
@@ -172,7 +174,7 @@ function renderJournalAccordion(journals) {
                         </span>
                         <h3 class="font-heading text-sm sm:text-base font-bold text-white">${entry.title}</h3>
                     </div>
-                    <i data-lucide="${idx === 0 ? "chevron-up" : "chevron-down"}" class="journal-chevron w-4 h-4 text-cyberCyan shrink-0"></i>
+                    <i data-lucide="chevron-down" class="journal-chevron w-4 h-4 text-cyberCyan shrink-0"></i>
                 </button>
                 <div class="journal-body ${idx === 0 ? "" : "hidden"} px-5 pb-5 pt-3 border-t border-slate-800/70 space-y-3">
                     ${storyLinksHtml ? `<div class="flex flex-wrap items-center gap-1.5"><span class="font-code text-[10px] text-slate-400 uppercase mr-1">Featured In:</span>${storyLinksHtml}</div>` : ""}
