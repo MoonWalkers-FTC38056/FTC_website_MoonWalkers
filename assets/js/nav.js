@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Dynamic Navigation Manager - MoonWalkers FTC #38056
-   ========================================================================== */
-
 const navLinks = [
     { name: "Home", href: "index.html" },
     { name: "Our Journey", href: "journey.html" },
@@ -23,7 +19,6 @@ function renderNavigation() {
 
     if (!desktopNav || !mobileNav) return;
 
-    // Tighten desktop nav spacing & force single-line items
     desktopNav.className = "hidden lg:flex items-center gap-4 xl:gap-6 ml-6 text-[11px] font-heading font-semibold uppercase tracking-wider whitespace-nowrap";
 
     const currentPath = window.location.pathname.split("/").pop() || "index.html";

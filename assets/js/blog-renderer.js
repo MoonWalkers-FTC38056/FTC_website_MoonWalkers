@@ -1,10 +1,5 @@
-/* ==========================================================================
-   MoonWalkers FTC #38056 - Connected Stories & Journals Renderer
-   ========================================================================== */
-
 let storiesData = [];
 let journalsData = [];
-let decisionsData = [];
 let currentTag = "ALL";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -25,19 +20,14 @@ function resolveMdPath(filename, defaultFolder = "") {
 
 async function initConnectedBlog() {
     try {
-        const [storiesRes, jPrimaryRes, decisionsRes] = await Promise.all([
+        const [storiesRes, jPrimaryRes] = await Promise.all([
             fetch("assets/blogs/blog-list.json?v=" + Date.now()),
-            fetch("assets/blogs/journal-index.json?v=" + Date.now()),
-            fetch("assets/blogs/decisions.json?v=" + Date.now())
+            fetch("assets/blogs/journal-index.json?v=" + Date.now())
         ]);
-        const journalsRes = jPrimaryRes.ok
-            ? jPrimaryRes
-            : await fetch("assets/blogs/journal-list.json?v=" + Date.now());
+        const journalsRes = jPrimaryRes;
         const rawStories = storiesRes.ok ? await storiesRes.json() : [];
         const rawJournals = journalsRes.ok ? await journalsRes.json() : [];
-        decisionsData = decisionsRes.ok ? await decisionsRes.json() : [];
 
-        // Fetch Markdown contents in parallel
         storiesData = await Promise.all(
             rawStories
                 .filter(s => !s.archived)
@@ -197,25 +187,7 @@ function openStoryModal(idx) {
         .map(t => `<span class="px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 text-xs font-code">${t}</span>`)
         .join("");
 
-    // Dynamically match ADRs from decisions.json where adr.stories includes this story
     const cleanFilename = story.filename.replace(/^stories\//, "");
-    const relatedAdrs = decisionsData.filter(adr =>
-        (adr.stories || []).some(s => s.replace(/^stories\//, "") === cleanFilename)
-    );
-
-    const adrBlock = relatedAdrs.length > 0
-        ? `<div class="mt-6 pt-4 border-t border-slate-800 space-y-2">
-             <p class="font-code text-xs text-cyberCyan uppercase font-bold">Related Engineering Decisions (${relatedAdrs.length}):</p>
-             <div class="flex flex-wrap gap-2">
-                 ${relatedAdrs.map(adr => `
-                     <a href="about.html?adr=${encodeURIComponent(adr.id)}#decisions" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-xs font-code text-cyberCyan transition-colors">
-                         <span>${adr.id}: ${adr.title}</span>
-                         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                     </a>
-                 `).join("")}
-             </div>
-           </div>`
-        : "";
 
     const linkedJournalsHtml = (story.journal_refs || []).map(jFile => {
         const jObj = journalsData.find(j => j.filename === jFile);
@@ -232,7 +204,7 @@ function openStoryModal(idx) {
            </div>`
         : "";
 
-    document.getElementById("modal-body").innerHTML = story.html + adrBlock + refsBlock;
+    document.getElementById("modal-body").innerHTML = story.html + refsBlock;
     document.getElementById("log-modal").classList.remove("hidden");
     document.body.classList.add("overflow-hidden");
     if (typeof lucide !== "undefined") lucide.createIcons();

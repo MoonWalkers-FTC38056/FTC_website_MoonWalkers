@@ -1,7 +1,3 @@
-/* ==========================================================================
-   MoonWalkers FTC #38056 - Core Script Engine
-   ========================================================================== */
-
 document.addEventListener("DOMContentLoaded", () => {
     // Initialize Lucide Icons
     if (typeof lucide !== 'undefined') {

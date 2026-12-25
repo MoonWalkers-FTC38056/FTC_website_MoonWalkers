@@ -3,18 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Achievements & Milestones | MoonWalkers FTC #38056</title>
+    <title>Achievements &amp; Milestones | MoonWalkers FTC #38056</title>
     <link rel="icon" type="image/png" href="assets/images/brand/logo.png">
 
-       <!-- Google Fonts: Orbitron and Fira Code -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&amp;family=Fira+Code:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-
-    <!-- Tailwind CSS with Typography Plugin -->
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -27,19 +23,14 @@
         }
     </script>
     <link rel="stylesheet" href="assets/css/style.css">
-    
-    <!-- Lucide Icons & Marked.js Markdown Parser -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
-
 </head>
-<body class="bg-cyberDark text-slate-100 min-h-screen antialiased flex flex-col justify-between pt-[76px]">
+<body class="bg-cyberDark text-slate-100 min-h-screen antialiased flex flex-col justify-between pt-[96px]">
 
-    <!-- STICKY HEADER -->
-    <header class="bg-cyberDark/90 backdrop-blur-md border-b border-cyan-500/20 fixed top-0 left-0 right-0 z-50 h-[76px] flex items-center">
+    <header class="bg-cyberDark/90 backdrop-blur-md border-b border-cyan-500/20 fixed top-0 left-0 right-0 z-50 h-[96px] flex items-center">
         <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
             <a href="index.html" class="flex items-center gap-3">
-                <img src="assets/images/brand/logo.png" alt="MoonWalkers Logo" class="h-12 w-auto rounded-lg">
+                <img src="assets/images/brand/logo.png" alt="MoonWalkers Logo" class="h-24 w-auto rounded-lg">
                 <div class="flex flex-col">
                     <h1 class="font-heading font-extrabold text-lg text-white">MOONWALKERS</h1>
                     <span class="w-max flex-shrink-0 bg-cyan-500/10 border border-cyan-400/30 text-cyberCyan text-[10px] font-bold px-2 py-0.5 rounded-full font-code">FTC #38056</span>
@@ -50,15 +41,13 @@
                 <i data-lucide="menu" class="w-6 h-6"></i>
             </button>
         </div>
-        <div id="mobileMenu" class="hidden md:hidden absolute top-[76px] left-0 right-0 bg-cyberDark/95 border-b border-cyan-500/20 p-6 shadow-2xl">
+        <div id="mobileMenu" class="hidden md:hidden absolute top-[96px] left-0 right-0 bg-cyberDark/95 border-b border-cyan-500/20 p-6 shadow-2xl">
             <div id="mobile-nav-links" class="flex flex-col gap-4 font-heading text-sm font-semibold"></div>
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
     <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow space-y-16 w-full">
 
-        <!-- HERO HEADER -->
         <section class="text-center max-w-3xl mx-auto space-y-4">
             <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyberCyan font-code text-xs uppercase tracking-widest">
                 Track Record &amp; Engineering Benchmarks
@@ -71,7 +60,6 @@
             </p>
         </section>
 
-        <!-- SEASON 2026-2027 FTC MILESTONES -->
         <section class="space-y-6">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 class="font-heading text-xl font-bold text-white uppercase tracking-wider flex items-center gap-2">
@@ -81,7 +69,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Milestone 1 -->
                 <div class="glass-card p-6 rounded-2xl border border-emerald-500/30 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-code text-[10px] font-bold uppercase">Qualifier Ready</span>
@@ -93,7 +80,6 @@
                     </p>
                 </div>
 
-                <!-- Milestone 2 -->
                 <div class="glass-card p-6 rounded-2xl border border-cyan-500/30 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyberCyan border border-cyan-500/30 font-code text-[10px] font-bold uppercase">Control Architecture</span>
@@ -105,7 +91,6 @@
                     </p>
                 </div>
 
-                <!-- Milestone 3 -->
                 <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-3">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-code text-[10px] font-bold uppercase">Scoring Cycle</span>
@@ -119,7 +104,6 @@
             </div>
         </section>
 
-        <!-- FLL LEGACY & OUTREACH -->
         <section class="space-y-6">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 class="font-heading text-xl font-bold text-white uppercase tracking-wider flex items-center gap-2">

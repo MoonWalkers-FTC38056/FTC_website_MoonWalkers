@@ -5,7 +5,7 @@
 # ==========================================================================
 
 # 1. Configuration - Replace this with your team's real GitHub URL
-REPO_URL="https://github.com"
+REPO_URL="https://github.com/MoonWalkers-FTC38056/FTC_website_MoonWalkers"
 
 echo "🤖 Scanning local workspace tracker..."
 
