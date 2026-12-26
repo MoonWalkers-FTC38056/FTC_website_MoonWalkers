@@ -3,7 +3,7 @@
     "id": "m01",
     "date": "2026-09-20",
     "title": "Started our FTC robot build",
-    "status": "proposed date",
+    "status": "Early Season",
     "story": "stories/01-from-lego-to-metal.md",
     "journal": "journal/2026-09-20-getting-started-with-our-robot-build.md"
   },
@@ -11,7 +11,7 @@
     "id": "m02",
     "date": "2026-10-04",
     "title": "Explored Control Hub, color and distance sensing",
-    "status": "proposed date",
+    "status": "Early Season",
     "story": "stories/01-from-lego-to-metal.md",
     "journal": "journal/2026-10-04-learning-the-control-hub-and-sensors.md"
   },

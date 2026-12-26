@@ -1,5 +1,7 @@
 let storiesData = [];
 let journalsData = [];
+let decisionsData = [];
+
 let currentTag = "ALL";
 
 document.addEventListener("DOMContentLoaded", () => {

@@ -20,10 +20,6 @@ header.fixed {
   height: 96px !important;
 }
 
-#mobileMenu {
-  top: 96px !important;
-}
-
 .font-heading {
   font-family: 'Inter', sans-serif;
   font-weight: 700;
