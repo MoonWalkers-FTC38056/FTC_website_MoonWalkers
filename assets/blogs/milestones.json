@@ -1,23 +1,73 @@
 [
   {
+    "id": "fll-2022",
+    "date": "2022–2023",
+    "program": "FLL",
+    "season": "2022-2023",
+    "title": "Rookie FLL Season (SUPERPOWERED): Building Blocks & First Missions",
+    "summary": "Started our robotics journey snapping LEGO Technic beams together, learning SPIKE Prime block coding, and discovering how Innovation Projects work alongside the robot game.",
+    "status": "recorded",
+    "story": "stories/01-from-lego-to-metal.md",
+    "journal": null
+  },
+  {
+    "id": "fll-2023",
+    "date": "2023–2024",
+    "program": "FLL",
+    "season": "2023-2024",
+    "title": "FLL MASTERPIECE: Modular Attachments & Gyro Navigation",
+    "summary": "Upgraded our chassis with quick-swap passive and motorized attachments and introduced gyro-assisted turns for higher mission consistency on the competition table.",
+    "status": "recorded",
+    "story": "stories/01-from-lego-to-metal.md",
+    "journal": null
+  },
+  {
+    "id": "fll-2024",
+    "date": "2024–2025",
+    "program": "FLL",
+    "season": "2024-2025",
+    "title": "FLL SUBMERGED: Transitioning from Block Coding to Python",
+    "summary": "Leveled up our software from visual blocks to text-based Python programming, building reusable drive/turn functions and refining our Engineering Design presentation.",
+    "status": "recorded",
+    "story": "stories/01-from-lego-to-metal.md",
+    "journal": null
+  },
+  {
+    "id": "fll-2025",
+    "date": "2025–2026",
+    "program": "FLL",
+    "season": "2025-2026",
+    "title": "Final FLL Championship Run & Graduation to FTC",
+    "summary": "Wrapped up our FLL career with strong tournament runs and youth library mentoring—inspiring us to register rookie FIRST Tech Challenge Team #38056 MoonWalkers.",
+    "status": "recorded",
+    "story": "stories/01-from-lego-to-metal.md",
+    "journal": null
+  },
+  {
     "id": "m01",
     "date": "2026-09-20",
+    "program": "FTC",
+    "season": "2026-2027",
     "title": "Started our FTC robot build",
-    "status": "Early Season",
+    "status": "proposed date",
     "story": "stories/01-from-lego-to-metal.md",
     "journal": "journal/2026-09-20-getting-started-with-our-robot-build.md"
   },
   {
     "id": "m02",
     "date": "2026-10-04",
+    "program": "FTC",
+    "season": "2026-2027",
     "title": "Explored Control Hub, color and distance sensing",
-    "status": "Early Season",
+    "status": "proposed date",
     "story": "stories/01-from-lego-to-metal.md",
     "journal": "journal/2026-10-04-learning-the-control-hub-and-sensors.md"
   },
   {
     "id": "m03",
     "date": "2026-11-02",
+    "program": "FTC",
+    "season": "2026-2027",
     "title": "Achieved gamepad-controlled servo movement",
     "status": "recorded",
     "story": "stories/02-making-our-robot-move.md",
@@ -26,6 +76,8 @@
   {
     "id": "m04",
     "date": "2026-11-23",
+    "program": "FTC",
+    "season": "2026-2027",
     "title": "First successful Pollen launch",
     "status": "recorded",
     "story": "stories/04-the-science-behind-our-launcher.md",
@@ -34,6 +86,8 @@
   {
     "id": "m05",
     "date": "2026-11-23",
+    "program": "FTC",
+    "season": "2026-2027",
     "title": "Demonstrated joystick driving and commanded 300 mm movement",
     "status": "recorded",
     "story": "stories/02-making-our-robot-move.md",
@@ -42,6 +96,8 @@
   {
     "id": "m06",
     "date": "2026-11-30",
+    "program": "FTC",
+    "season": "2026-2027",
     "title": "Collected and retained four Pollen in one cycle",
     "status": "recorded",
     "story": "stories/03-four-pollen-one-robot.md",
@@ -50,6 +106,8 @@
   {
     "id": "m07",
     "date": "2026-12-07",
+    "program": "FTC",
+    "season": "2026-2027",
     "title": "Evaluated Road Runner trajectory planning",
     "status": "recorded",
     "story": "stories/05-why-we-chose-our-own-autonomous.md",
@@ -58,6 +116,8 @@
   {
     "id": "m08",
     "date": "2026-12-08",
+    "program": "FTC",
+    "season": "2026-2027",
     "title": "Evaluated redesigned windmill and weighted flywheel",
     "status": "design evaluation",
     "story": "stories/04-the-science-behind-our-launcher.md",
@@ -66,6 +126,8 @@
   {
     "id": "m09",
     "date": "2026-12-11",
+    "program": "FTC",
+    "season": "2026-2027",
     "title": "Completed first actual-field test",
     "status": "recorded",
     "story": "stories/06-our-first-ftc-scrimmage.md",
@@ -74,6 +136,8 @@
   {
     "id": "m10",
     "date": "2026-12-12",
+    "program": "FTC",
+    "season": "2026-2027",
     "title": "First scrimmage: 6th of 13 teams; scored in Hive",
     "status": "recorded",
     "story": "stories/06-our-first-ftc-scrimmage.md",
@@ -82,6 +146,8 @@
   {
     "id": "m11",
     "date": "2026-12-15",
+    "program": "FTC",
+    "season": "2026-2027",
     "title": "Selected fixed launcher over turret and planned structural redesign",
     "status": "design decision",
     "story": "stories/07-redesigning-for-reliability.md",
